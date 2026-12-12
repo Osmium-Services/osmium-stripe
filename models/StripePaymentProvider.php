@@ -16,6 +16,9 @@ class StripePaymentProvider
 
     /**
      * payment.providers - advertise Stripe and whether it can take money now.
+     *
+     * @param array<string, mixed> $payload
+     * @return array<string, mixed>
      */
     public static function provider(array $payload): array
     {
@@ -39,6 +42,7 @@ class StripePaymentProvider
     /**
      * payment.create - start a PaymentIntent for an order already written.
      *
+     * @param array<string, mixed> $payload
      * @return array{ref: string, client_secret: string, test_mode: bool}|null
      * @throws \Osmium\Modules\Checkout\Services\ShopPaymentException
      */
@@ -61,6 +65,7 @@ class StripePaymentProvider
     /**
      * payment.confirm - ask Stripe what actually happened to the PaymentIntent.
      *
+     * @param array<string, mixed> $payload
      * @return array{status: string, amount: float, currency: string, capture_ref: string, payer_email: ?string}|null
      * @throws \Osmium\Modules\Checkout\Services\ShopPaymentException
      */

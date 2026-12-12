@@ -29,6 +29,9 @@ final class StripeStatusIconTest extends TestCase
         \chdir($this->originalDirectory);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function payload(string $provider): array
     {
         return ['osmium' => (object) ['config' => (object) ['checkout' => (object) ['paymentProvider' => $provider]]]];

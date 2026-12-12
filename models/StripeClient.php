@@ -83,8 +83,8 @@ class StripeClient
      * this intent with the returned client secret, and the money moves at that
      * point. Our confirmation is therefore a *retrieval* — see confirmPayment().
      *
-     * @param array $order Stored order row (order_ref, addresses, name, totals)
-     * @param array $totals Server-computed totals
+     * @param array<string, mixed> $order Stored order row (order_ref, addresses, name, totals)
+     * @param array<string, mixed> $totals Server-computed totals
      * @param StoreFinance $finance The store's country: every order ships there (UK-only for now)
      * @return array{id: string, client_secret: string}
      * @throws ShopPaymentException
@@ -177,7 +177,7 @@ class StripeClient
      * Normalise a PaymentIntent — from a retrieval or from a webhook payload —
      * into the same shape, so both paths agree about what happened.
      *
-     * @param array $intent Raw PaymentIntent
+     * @param array<string, mixed> $intent Raw PaymentIntent
      * @return array{status: string, amount: float, currency: string, capture_ref: string, payer_email: ?string}
      */
     public function normaliseIntent(array $intent): array
@@ -211,7 +211,7 @@ class StripeClient
      * Stripe signs the raw body with the endpoint's signing secret. An event
      * that does not verify is not "probably genuine" — it is discarded.
      *
-     * @param array $headers Request headers, keys upper-cased
+     * @param array<string, string> $headers Request headers, keys upper-cased
      * @param string $rawBody The body exactly as received, unparsed
      */
     public function verifyWebhookSignature(array $headers, string $rawBody): bool
@@ -283,7 +283,8 @@ class StripeClient
     /**
      * The charge behind an intent, whichever shape the API version supplies it in.
      *
-     * @return array The charge, or an empty array when there is not one yet
+     * @param array<string, mixed> $intent
+     * @return array<string, mixed> The charge, or an empty array when there is not one yet
      */
     private function latestCharge(array $intent): array
     {
@@ -298,6 +299,10 @@ class StripeClient
         return $intent['charges']['data'][0] ?? []; // Older API versions
     }
 
+    /**
+     * @param array<string, mixed> $charge
+     * @param array<string, mixed> $intent
+     */
     private function payerEmail(array $intent, array $charge): ?string
     {
         $candidates = [
@@ -376,9 +381,9 @@ class StripeClient
      *
      * @param string $method HTTP method
      * @param string $path Path below the API base
-     * @param array|null $body Body to form-encode, or null for none
-     * @param array $headers Extra headers
-     * @return array Decoded response
+     * @param array<string, mixed>|null $body Body to form-encode, or null for none
+     * @param list<string> $headers Extra headers
+     * @return array<string, mixed> Decoded response
      * @throws ShopPaymentException
      */
     private function request(string $method, string $path, ?array $body = null, array $headers = []): array

@@ -65,6 +65,7 @@ class StripeController extends AdminController
      * Labels of the keys the current mode needs before Stripe counts as ready in
      * Settings > Payments (see StripeClient::isEnabled).
      *
+     * @param array<string, mixed> $config
      * @return string[]
      */
     private function missingForCheckout(array $config): array

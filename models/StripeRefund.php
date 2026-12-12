@@ -11,7 +11,11 @@ namespace Osmium\Services\Stripe\Models;
  */
 class StripeRefund
 {
-    /** True only when the charge is refunded in full; a missing or zero figure is never a full refund. */
+    /**
+     * True only when the charge is refunded in full; a missing or zero figure is never a full refund.
+     *
+     * @param array<string, mixed> $charge
+     */
     public static function isFull(array $charge): bool
     {
         $flaggedRefunded = ($charge['refunded'] ?? false) === true;
