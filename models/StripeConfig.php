@@ -33,7 +33,7 @@ class StripeConfig
             return self::$config;
         }
 
-        $content = \file_get_contents(self::$configPath);
+        $content = \file_get_contents(self::$configPath) ?: '';
         $jsonStart = \strpos(haystack: $content, needle: '{');
 
         $noJsonFound = $jsonStart === false;

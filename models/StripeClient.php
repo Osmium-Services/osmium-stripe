@@ -399,6 +399,7 @@ class StripeClient
             'Accept: application/json',
         ], $headers);
 
+        /** @var array<int, mixed> $options */
         $options = [
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_CUSTOMREQUEST => $method,
