@@ -24,8 +24,9 @@ class StripeConfig
 
     public static function get(): object
     {
-        $configLoaded = self::$config !== null;
-        if ($configLoaded) return self::$config;
+        $cachedConfig = self::$config;
+        $configLoaded = $cachedConfig !== null;
+        if ($configLoaded) return $cachedConfig;
 
         $configExists = \file_exists(self::$configPath);
         if (!$configExists) {
